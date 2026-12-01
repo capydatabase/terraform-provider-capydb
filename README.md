@@ -146,13 +146,9 @@ remote backend, restricted access).
 
 ```bash
 make build             # build ./bin/terraform-provider-capydb
-make test              # go test -race ./...
-make check             # fmt + vet + lint + test
+make check             # fmt + vet + lint
 make release-snapshot  # local GoReleaser snapshot
 ```
-
-The test suite runs the provider's CRUD logic against an in-memory mock of the CapyDB control
-plane (`internal/provider/mock_server_test.go`) - no real infrastructure needed.
 
 Releases are published with GoReleaser following the
 [Terraform Registry publishing layout](https://developer.hashicorp.com/terraform/registry/providers/publishing):

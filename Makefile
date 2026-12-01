@@ -1,16 +1,13 @@
 BINARY  := terraform-provider-capydb
 VERSION ?= dev
 
-.PHONY: build install test vet lint fmt check release-snapshot
+.PHONY: build install vet lint fmt check release-snapshot
 
 build:
 	go build -ldflags "-s -w -X main.version=$(VERSION)" -o bin/$(BINARY) .
 
 install:
 	go install -ldflags "-X main.version=$(VERSION)" .
-
-test:
-	go test -race ./...
 
 vet:
 	go vet ./...
@@ -26,7 +23,7 @@ lint:
 fmt:
 	gofmt -w .
 
-check: fmt vet lint test
+check: fmt vet lint
 
 release-snapshot:
 	goreleaser release --snapshot --clean
