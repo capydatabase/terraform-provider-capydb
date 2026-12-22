@@ -134,7 +134,8 @@ func (r *projectResource) Schema(ctx context.Context, _ resource.SchemaRequest, 
 				Computed: true,
 				Description: "Whether the database is exempt from pausing when idle. Defaults to `true` for " +
 					"`production` and `false` for `non_production`; changing the environment without setting " +
-					"this re-derives it. Updatable in place.",
+					"this re-derives it. `true` needs the Ship or Business plan; on Vibe the default is always `false`. " +
+					"Updatable in place.",
 			},
 			"postgres_version": schema.StringAttribute{
 				Optional: true,

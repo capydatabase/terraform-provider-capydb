@@ -58,7 +58,7 @@ resource "capydb_project" "staging" {
   `eu-north-1` without replacing the database.
 - `environment` (String) Environment label, either `production` or `non_production`. Updatable in
   place.
-- `always_on` (Boolean) Whether the database is exempt from pausing when idle. Defaults to `true` for `production` and `false` for `non_production`; changing the environment without setting this re-derives it. Updatable in place.
+- `always_on` (Boolean) Whether the database is exempt from pausing when idle. Defaults to `true` for `production` and `false` for `non_production`; changing the environment without setting this re-derives it. `true` needs the Ship or Business plan; on Vibe the default is always `false`. Updatable in place.
 - `postgres_version` (String) Postgres major version for the database (`16`, `17`, `18`, or `19`).
   Omit for the platform default (see the `capydb_postgres_versions` data source). Set on create
   only: a different value on an existing project is a plan error, never a replacement of the
