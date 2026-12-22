@@ -10,6 +10,10 @@ here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 - Automated test suite, test tooling and CI test jobs.
 
+### Changed
+
+- Go 1.27.5; x/net 0.65.0, x/sys 0.51.0, x/text 0.45.0 and genproto rpc 20261208 (indirect). No behaviour change.
+
 ## [0.5.1] - 2026-11-20
 
 ### Changed
